@@ -152,7 +152,7 @@ int main()
         PUSH_RANGE("periodic boundary conditions", 2)
         // Apply periodic boundary conditions
         //  TODO: Call the kernel with the right pointers.
-        apply_periodic_bc<<<dim3(nx / 128), dim3(128)>>>(d_a_new, nx, ny);
+        apply_periodic_bc<<<dim3(nx / 128), dim3(128)>>>(d_a, nx, ny);
         CUDA_CALL(cudaGetLastError());
 #ifndef NO_SYNC
         CUDA_CALL(cudaDeviceSynchronize());
